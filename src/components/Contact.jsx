@@ -30,7 +30,9 @@ export const Contact = () => {
         <div className="contact__copy">
           <p className="eyebrow">Contact</p>
           <h2 id="contact-title">Have a role or a project? Let’s talk.</h2>
-          <p>I usually reply within a day.</p>
+          <p>
+            {PROFILE.location && <>Based in {PROFILE.location}. </>}I usually reply within a day.
+          </p>
           <ul className="contact__links">
             {PROFILE.email && (
               <li>

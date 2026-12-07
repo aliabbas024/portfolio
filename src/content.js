@@ -4,7 +4,7 @@
 export const PROFILE = {
   name: 'Ali Abbas',
   role: 'Python developer · data & automation',
-  location: '', // FILL IN: your city, e.g. 'Lahore, Pakistan'
+  location: 'Lahore, Pakistan',
   headline: 'I turn messy public data into lists a sales team can trust.',
   intro:
     'I build Python pipelines that pull government open data, join and clean it, and hand people spreadsheets with a source behind every value. I also build the plumbing around them: email validation, an MCP server that runs 33 mailboxes from Claude, and FastAPI services tested with pytest.',
@@ -12,12 +12,12 @@ export const PROFILE = {
   email: 'aliabbas181716@gmail.com',
   github: 'https://github.com/aliabbas024',
   linkedin: 'https://www.linkedin.com/in/ali-abbas-242854362/',
-  resume: '', // FILL IN: put resume.pdf in the public folder and write '/resume.pdf'
+  resume: '', // optional: put your own resume.pdf in the public folder and write '/resume.pdf'
 }
 
 export const ABOUT = [
   'I like problems that have rules. A lead is only useful if the phone number belongs to the right person, so my tools never guess: every email, phone and LinkedIn link they write carries the source it came from, and anything unproven stays blank.',
-  'Most of my work is for a construction outreach team: NYC building filings, government contractor registries, property-management records and email campaigns, turned into call lists, campaign data and reports. Alongside it I am finishing an Advanced Python programme, where I built The Dugout.',
+  'Since 2024 I have worked at Construct BPO, a software house in Lahore, mostly for a construction outreach team: NYC building filings, government contractor registries, property-management records and email campaigns, turned into call lists, campaign data and reports. Alongside it I am finishing an Advanced Python programme, where I built The Dugout.',
 ]
 
 export const SKILLS = [
@@ -170,9 +170,9 @@ export const PROJECTS = [
 
 export const TIMELINE = [
   {
-    when: '2026 – now', // FILL IN: the month you started
-    title: 'Python developer, data & automation', // FILL IN: your exact job title
-    place: '', // FILL IN: the company, if you want it shown
+    when: '2024 – now',
+    title: 'Python developer, data & automation',
+    place: 'Construct BPO (software house), Lahore',
     text: 'Lead pipelines from NYC and NY/NJ open data, email validation, campaign reporting, and an MCP server that runs the team’s mailboxes from Claude.',
   },
   {
@@ -181,11 +181,10 @@ export const TIMELINE = [
     place: '', // FILL IN: the institute
     text: 'Testing with pytest, web APIs with FastAPI, data with pandas, and using AI tools to write code I can explain line by line.',
   },
-  // FILL IN: your degree. Uncomment and fill this in to show it on the site.
-  // {
-  //   when: '2022 – 2026',
-  //   title: 'BS Computer Science',
-  //   place: 'University name',
-  //   text: '',
-  // },
+  {
+    when: 'College',
+    title: 'Punjab College',
+    place: 'Lahore',
+    text: '',
+  },
 ]
