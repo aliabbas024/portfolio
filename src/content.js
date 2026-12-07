@@ -54,6 +54,7 @@ export const PROJECTS = [
   {
     featured: true,
     name: 'Gmail Hub',
+    // private repo: https://github.com/aliabbas024/gmail-hub (make it public, then set code: to that link)
     kind: 'MCP server + background worker',
     summary:
       'Runs 33 Google Workspace mailboxes from Claude Desktop: send mail, run multi-step sequences, read inboxes and report across every mailbox, without Super Admin access.',
@@ -74,6 +75,7 @@ export const PROJECTS = [
   {
     featured: true,
     name: 'NYC building lead pipeline',
+    // private repo: https://github.com/aliabbas024/nyc-dob-lead-pipeline (make it public, then set code: to that link)
     kind: 'NYC Department of Buildings open data',
     summary:
       'Turns NYC building filings into call lists: new permits, unsafe facades (Local Law 11) and large government jobs, joined to owners, applicants and published contacts.',
@@ -93,6 +95,7 @@ export const PROJECTS = [
   },
   {
     name: 'NY/NJ government contractor database',
+    // private repo: https://github.com/aliabbas024/ny-nj-gc-database (make it public, then set code: to that link)
     kind: 'Data pipeline',
     summary:
       'Builds one database of contractors doing government work from 13 free public sources, merging the same firm across sources into a single record.',
@@ -104,6 +107,7 @@ export const PROJECTS = [
   },
   {
     name: 'NYC property-management directory',
+    // private repo: https://github.com/aliabbas024/nyc-property-management (make it public, then set code: to that link)
     kind: 'Data pipeline',
     summary:
       'Uses the city’s yearly building registrations to find who manages each building, and counts each firm’s portfolio to show the real market.',
@@ -115,6 +119,7 @@ export const PROJECTS = [
   },
   {
     name: 'Contact Finder',
+    // private repo: https://github.com/aliabbas024/contact-finder (make it public, then set code: to that link)
     kind: 'Lead enrichment tool',
     summary:
       'Give it a company and a person; it finds their email, company inbox, LinkedIn pages and phone, with a source column beside every value. It never builds an address from a name pattern.',
@@ -122,6 +127,7 @@ export const PROJECTS = [
   },
   {
     name: 'Email validation toolkit',
+    // private repo: https://github.com/aliabbas024/email-validation-toolkit (make it public, then set code: to that link)
     kind: 'Data quality',
     summary:
       'Checks which addresses on a lead list can receive mail and which reach a person instead of a front desk: DNS and MX checks, role and free-provider flags, typo suggestions. Used on US, UK and construction-platform lists.',
@@ -129,6 +135,7 @@ export const PROJECTS = [
   },
   {
     name: 'Email campaign analytics',
+    // private repo: https://github.com/aliabbas024/smartlead-analytics (make it public, then set code: to that link)
     kind: 'Reporting',
     summary:
       'Read-only client for an email-outreach platform’s API: daily, weekly and six-month reports on campaigns, mailboxes and replies, exported to Excel and PDF.',
@@ -137,6 +144,7 @@ export const PROJECTS = [
   },
   {
     name: 'Email → company name',
+    // private repo: https://github.com/aliabbas024/email-to-company (make it public, then set code: to that link)
     kind: 'Lead enrichment tool',
     summary:
       'Fills a sheet’s company column from each email’s domain, accepting a website’s name only when it matches the domain.',
@@ -145,6 +153,7 @@ export const PROJECTS = [
   },
   {
     name: 'Small-business trade leads',
+    // private repo: https://github.com/aliabbas024/sba-trade-leads (make it public, then set code: to that link)
     kind: 'Scraper',
     summary:
       'Pulls contractor businesses by trade (NAICS code) and state from the U.S. small-business directory and exports clean per-trade lead sheets.',

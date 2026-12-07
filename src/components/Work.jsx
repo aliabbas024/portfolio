@@ -35,7 +35,11 @@ const Project = ({ project, index }) => {
               Live demo <ArrowIcon />
             </a>
           )}
-          {!project.code && !project.live && <span className="private">Client work · code is private</span>}
+          {!project.code && !project.live && (
+            <a className="private" href="#contact">
+              Private repo · ask me for access
+            </a>
+          )}
         </p>
       </div>
       <div className="project__panel" ref={tiltRef}>
@@ -72,6 +76,11 @@ const MiniProject = ({ project }) => (
         <li key={s}>{s}</li>
       ))}
     </ul>
+    {!project.code && (
+      <a className="private" href="#contact">
+        Private repo · ask me for access
+      </a>
+    )}
   </article>
 )
 
