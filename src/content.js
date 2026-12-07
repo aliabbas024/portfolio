@@ -45,7 +45,7 @@ export const PROJECTS = [
     stats: [
       { value: '122', label: 'tests passing' },
       { value: '4/4', label: 'rule breaks caught' },
-      { value: '2,734', label: 'pts, auto-pick XI' },
+      { value: '3,063', label: 'pts, auto-pick XI' },
     ],
     stack: ['Python', 'FastAPI', 'pytest', 'pandas'],
     code: 'https://github.com/aliabbas024/The_Dugout',
