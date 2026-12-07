@@ -181,10 +181,11 @@ export const TIMELINE = [
     place: '', // FILL IN: the institute
     text: 'Testing with pytest, web APIs with FastAPI, data with pandas, and using AI tools to write code I can explain line by line.',
   },
-  {
-    when: 'FILL IN: years',
-    title: 'FILL IN: your degree',
-    place: 'FILL IN: university or college',
-    text: '',
-  },
+  // FILL IN: your degree. Uncomment and fill this in to show it on the site.
+  // {
+  //   when: '2022 – 2026',
+  //   title: 'BS Computer Science',
+  //   place: 'University name',
+  //   text: '',
+  // },
 ]
