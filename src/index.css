@@ -18,7 +18,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -142,7 +142,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .chip-card span { font-size: .85rem; line-height: 1.35; display: block; margin-top: .3rem; }
 
 /* Sections */
-.section { padding: clamp(4.5rem, 10vw, 8rem) 0; }
+.section { padding: clamp(4.5rem, 10vw, 8rem) 0; overflow-x: clip; }
 .section--sunk { background: var(--bg-2); border-block: 1px solid var(--line); }
 .section__head { display: grid; grid-template-columns: .9fr 1.1fr; align-items: end; gap: 2rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
 .section__head .eyebrow { grid-column: 1; margin: 0 0 .6rem; }
