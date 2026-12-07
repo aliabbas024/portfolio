@@ -1,0 +1,71 @@
+import { PROJECTS } from '../content'
+import { useReveal } from '../hooks/useReveal'
+import { useTilt } from '../hooks/useTilt'
+import { ArrowIcon } from './Icons'
+
+const Project = ({ project, index }) => {
+  const tiltRef = useTilt(4)
+  return (
+    <article className={`project ${index % 2 ? 'project--flip' : ''}`}>
+      <div className="project__num" aria-hidden="true">
+        {String(index + 1).padStart(2, '0')}
+      </div>
+      <div className="project__body">
+        <p className="project__kind">{project.kind}</p>
+        <h3>{project.name}</h3>
+        <p className="project__summary">{project.summary}</p>
+        <ul className="project__points">
+          {project.points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <ul className="tags" aria-label="Built with">
+          {project.stack.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        <p className="project__links">
+          {project.code && (
+            <a className="btn btn--primary" href={project.code} target="_blank" rel="noreferrer">
+              View the code <ArrowIcon />
+            </a>
+          )}
+          {project.live && (
+            <a className="btn btn--ghost" href={project.live} target="_blank" rel="noreferrer">
+              Live demo <ArrowIcon />
+            </a>
+          )}
+        </p>
+      </div>
+      <div className="project__panel" ref={tiltRef}>
+        <dl className="stats">
+          {project.stats.map((s) => (
+            <div key={s.label}>
+              <dd>{s.value}</dd>
+              <dt>{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  )
+}
+
+export const Work = () => {
+  const [ref, cls] = useReveal()
+  return (
+    <section className="section" id="work" aria-labelledby="work-title">
+      <div className="wrap">
+        <div className="section__head">
+          <p className="eyebrow">Selected work</p>
+          <h2 id="work-title">Things I’ve built, with the numbers to back them.</h2>
+        </div>
+        <div className={`projects ${cls}`} ref={ref}>
+          {PROJECTS.map((p, i) => (
+            <Project key={p.name} project={p} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
