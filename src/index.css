@@ -294,7 +294,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Smaller project cards: an offset 12-column brick layout */
 .private { display: inline-flex; align-items: center; min-height: 44px; font: .82rem/1.4 var(--mono); color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .private:hover { color: var(--accent); text-decoration-color: currentColor; }
-.mini .private { align-self: flex-start; }
+.project__body > .private { margin-top: .4rem; }
+.mini__links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.2rem; margin-top: 1rem; }
+.code-link {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 44px;
+  font-weight: 600; color: var(--accent); text-decoration: none;
+}
+.code-link svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
+.code-link:hover svg { transform: translate(2px, -2px); }
 .more { margin-top: clamp(3rem, 7vw, 5rem); }
 .more__title { font: 500 .85rem/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 1.5rem; }
 .more__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }

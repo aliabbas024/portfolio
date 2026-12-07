@@ -3,6 +3,14 @@ import { useReveal } from '../hooks/useReveal'
 import { useTilt } from '../hooks/useTilt'
 import { ArrowIcon } from './Icons'
 
+// Private repos open only for people invited on GitHub, so say so and point to the contact form.
+const PrivateNote = ({ project }) =>
+  project.private ? (
+    <a className="private" href="#contact">
+      Private repo · ask me for access
+    </a>
+  ) : null
+
 const Project = ({ project, index }) => {
   const tiltRef = useTilt(4)
   return (
@@ -35,12 +43,8 @@ const Project = ({ project, index }) => {
               Live demo <ArrowIcon />
             </a>
           )}
-          {!project.code && !project.live && (
-            <a className="private" href="#contact">
-              Private repo · ask me for access
-            </a>
-          )}
         </p>
+        <PrivateNote project={project} />
       </div>
       <div className="project__panel" ref={tiltRef}>
         <dl className="stats">
@@ -76,11 +80,14 @@ const MiniProject = ({ project }) => (
         <li key={s}>{s}</li>
       ))}
     </ul>
-    {!project.code && (
-      <a className="private" href="#contact">
-        Private repo · ask me for access
-      </a>
-    )}
+    <div className="mini__links">
+      {project.code && (
+        <a className="code-link" href={project.code} target="_blank" rel="noreferrer">
+          View the code <ArrowIcon />
+        </a>
+      )}
+      <PrivateNote project={project} />
+    </div>
   </article>
 )
 
