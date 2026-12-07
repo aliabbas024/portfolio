@@ -35,6 +35,7 @@ const Project = ({ project, index }) => {
               Live demo <ArrowIcon />
             </a>
           )}
+          {!project.code && !project.live && <span className="private">Client work · code is private</span>}
         </p>
       </div>
       <div className="project__panel" ref={tiltRef}>
@@ -51,8 +52,35 @@ const Project = ({ project, index }) => {
   )
 }
 
+const MiniProject = ({ project }) => (
+  <article className="mini">
+    <p className="project__kind">{project.kind}</p>
+    <h3>{project.name}</h3>
+    <p className="mini__summary">{project.summary}</p>
+    {project.stats && (
+      <dl className="mini__stats">
+        {project.stats.map((s) => (
+          <div key={s.label}>
+            <dd>{s.value}</dd>
+            <dt>{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+    )}
+    <ul className="tags" aria-label="Built with">
+      {project.stack.map((s) => (
+        <li key={s}>{s}</li>
+      ))}
+    </ul>
+  </article>
+)
+
+const FEATURED = PROJECTS.filter((p) => p.featured)
+const MORE = PROJECTS.filter((p) => !p.featured)
+
 export const Work = () => {
   const [ref, cls] = useReveal()
+  const [moreRef, moreCls] = useReveal()
   return (
     <section className="section" id="work" aria-labelledby="work-title">
       <div className="wrap">
@@ -61,10 +89,20 @@ export const Work = () => {
           <h2 id="work-title">Things I’ve built, with the numbers to back them.</h2>
         </div>
         <div className={`projects ${cls}`} ref={ref}>
-          {PROJECTS.map((p, i) => (
+          {FEATURED.map((p, i) => (
             <Project key={p.name} project={p} index={i} />
           ))}
         </div>
+        {MORE.length > 0 && (
+          <div className={`more ${moreCls}`} ref={moreRef}>
+            <h3 className="more__title">More tools I’ve built</h3>
+            <div className="more__grid">
+              {MORE.map((p) => (
+                <MiniProject key={p.name} project={p} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

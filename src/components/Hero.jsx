@@ -36,7 +36,7 @@ export const Hero = () => {
         <div className="hero__copy">
           {PROFILE.available && (
             <p className="status">
-              <span className="status__dot" aria-hidden="true" /> Open to internships and junior roles
+              <span className="status__dot" aria-hidden="true" /> Open to new roles and freelance work
             </p>
           )}
           <p className="hero__name">

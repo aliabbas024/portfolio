@@ -290,3 +290,28 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Smaller project cards: an offset 12-column brick layout */
+.private { display: inline-flex; align-items: center; min-height: 44px; font: .82rem/1.4 var(--mono); color: var(--muted); }
+.more { margin-top: clamp(3rem, 7vw, 5rem); }
+.more__title { font: 500 .85rem/1 var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-bottom: 1.5rem; }
+.more__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1rem; }
+.mini {
+  grid-column: span 6; display: flex; flex-direction: column; padding: clamp(1.3rem, 2.5vw, 1.8rem);
+  background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px);
+  transition: transform .35s var(--ease), border-color .35s;
+}
+.mini:hover { transform: translateY(-4px); border-color: #3a4048; }
+.mini:nth-child(4n + 1), .mini:nth-child(4n + 4) { grid-column: span 7; }
+.mini:nth-child(4n + 2), .mini:nth-child(4n + 3) { grid-column: span 5; }
+.mini:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mini h3 { font-size: clamp(1.3rem, 2.2vw, 1.6rem); }
+.mini__summary { margin-top: .7rem; color: var(--muted); font-size: .98rem; }
+.mini__stats { display: flex; flex-wrap: wrap; gap: 1.6rem; margin: 1.2rem 0 0; }
+.mini__stats dd { margin: 0; font: 600 1.7rem/1 var(--display); color: var(--accent); }
+.mini__stats dt { margin-top: .3rem; color: var(--muted); font-size: .85rem; }
+.mini .tags { margin-top: auto; padding-top: 1.3rem; }
+
+@media (max-width: 860px) {
+  .mini, .mini:nth-child(n) { grid-column: 1 / -1; }
+}

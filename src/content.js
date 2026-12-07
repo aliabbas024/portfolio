@@ -1,37 +1,40 @@
-// Everything on the site comes from this file. Search for "FILL IN" and replace
-// each one with your own details. Leave a field as '' to hide it.
+// Everything on the site comes from this file. Search for "FILL IN" for the
+// details still missing. Leave a field as '' to hide it.
 
 export const PROFILE = {
   name: 'Ali Abbas',
-  role: 'Python back-end developer',
-  location: 'Pakistan', // FILL IN: your city, e.g. 'Lahore, Pakistan'
-  headline: 'I build Python back ends, and I write the tests that keep them honest.',
+  role: 'Python developer · data & automation',
+  location: '', // FILL IN: your city, e.g. 'Lahore, Pakistan'
+  headline: 'I turn messy public data into lists a sales team can trust.',
   intro:
-    'I design APIs with FastAPI, model data with pandas, and prove the rules with pytest before anything ships. Right now I’m finishing an Advanced Python programme and looking for an internship or junior role.',
+    'I build Python pipelines that pull government open data, join and clean it, and hand people spreadsheets with a source behind every value. I also build the plumbing around them: email validation, an MCP server that runs 33 mailboxes from Claude, and FastAPI services tested with pytest.',
   available: true, // false hides the "Open to work" label
-  email: '', // FILL IN: your email address
+  email: 'aliabbas181716@gmail.com',
   github: 'https://github.com/aliabbas024',
-  linkedin: '', // FILL IN: your LinkedIn profile link
+  linkedin: 'https://www.linkedin.com/in/ali-abbas-242854362/',
   resume: '', // FILL IN: put resume.pdf in the public folder and write '/resume.pdf'
 }
 
 export const ABOUT = [
-  'I like problems that have rules: a league with a budget, a role limit and a captain who scores double. My job is to turn rules like those into code that refuses anything that breaks them, and tests that fail the moment someone changes one.',
-  // FILL IN: a second paragraph about you: your studies, what you want to work on next.
+  'I like problems that have rules. A lead is only useful if the phone number belongs to the right person, so my tools never guess: every email, phone and LinkedIn link they write carries the source it came from, and anything unproven stays blank.',
+  'Most of my work is for a construction outreach team: NYC building filings, government contractor registries, property-management records and email campaigns, turned into call lists, campaign data and reports. Alongside it I am finishing an Advanced Python programme, where I built The Dugout.',
 ]
 
 export const SKILLS = [
   { group: 'Language', items: ['Python'] },
-  { group: 'Back end', items: ['FastAPI', 'REST APIs', 'Pydantic', 'uvicorn', 'JSON'] },
-  { group: 'Data', items: ['pandas', 'NumPy', 'CSV'] },
-  { group: 'Testing', items: ['pytest', 'fixtures', 'TestClient', 'mutation checks'] },
-  { group: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Claude'] },
+  { group: 'Data', items: ['SQLite', 'pandas', 'openpyxl / Excel', 'Socrata open-data APIs', 'entity resolution'] },
+  { group: 'Back end', items: ['FastAPI', 'Pydantic', 'REST APIs', 'MCP servers', 'OAuth 2.0'] },
+  { group: 'Automation', items: ['web scraping', 'email validation (DNS / MX)', 'Gmail API', 'Task Scheduler', 'concurrency'] },
+  { group: 'Testing', items: ['pytest', 'fixtures', 'TestClient', 'count checks before save'] },
+  { group: 'Tools', items: ['Git', 'GitHub', 'Claude', 'VS Code'] },
 ]
 
+// featured: true shows a big card with numbers. The rest go in the grid below it.
 export const PROJECTS = [
   {
+    featured: true,
     name: 'The Dugout',
-    kind: 'Fantasy cricket league · class project',
+    kind: 'Fantasy cricket league · course project',
     summary:
       'A fantasy cricket league for a class: everyone picks eleven players under 100 credits, the API refuses any team that breaks a league rule and says which one, and points come from real ball-by-ball match data.',
     points: [
@@ -48,10 +51,114 @@ export const PROJECTS = [
     code: 'https://github.com/aliabbas024/The_Dugout',
     live: '',
   },
-  // FILL IN: copy the block above for each other project you have done.
+  {
+    featured: true,
+    name: 'Gmail Hub',
+    kind: 'MCP server + background worker',
+    summary:
+      'Runs 33 Google Workspace mailboxes from Claude Desktop: send mail, run multi-step sequences, read inboxes and report across every mailbox, without Super Admin access.',
+    points: [
+      'One outbox queue for every email, enforcing daily and hourly caps, send gaps and a suppression list',
+      'A Windows worker sends due steps every 20 s and syncs every inbox every 5 min, so replies, bounces and unsubscribes stop sequences',
+      'OAuth token per mailbox, kept in Windows Credential Manager; the server opens no network port',
+    ],
+    stats: [
+      { value: '33', label: 'mailboxes' },
+      { value: '34', label: 'tools for Claude' },
+      { value: '20 s', label: 'send loop' },
+    ],
+    stack: ['Python', 'MCP', 'Gmail API', 'OAuth 2.0', 'SQLite'],
+    code: '',
+    live: '',
+  },
+  {
+    featured: true,
+    name: 'NYC building lead pipeline',
+    kind: 'NYC Department of Buildings open data',
+    summary:
+      'Turns NYC building filings into call lists: new permits, unsafe facades (Local Law 11) and large government jobs, joined to owners, applicants and published contacts.',
+    points: [
+      'Monthly batches excluding every building already dialled, so no lead is called twice',
+      'Facade enrichment joins six city datasets into 101 columns per building',
+      'Sorts each batch into customer-fit tiers and refuses to save if any count fails to add up',
+    ],
+    stats: [
+      { value: '1.2k+', label: 'leads per 10-day batch' },
+      { value: '6', label: 'city datasets joined' },
+      { value: '17,264', label: 'buildings enriched' },
+    ],
+    stack: ['Python', 'Socrata API', 'SQLite', 'openpyxl'],
+    code: '',
+    live: '',
+  },
+  {
+    name: 'NY/NJ government contractor database',
+    kind: 'Data pipeline',
+    summary:
+      'Builds one database of contractors doing government work from 13 free public sources, merging the same firm across sources into a single record.',
+    stats: [
+      { value: '53,074', label: 'firms' },
+      { value: '40,704', label: 'with phone' },
+    ],
+    stack: ['SQLite', 'entity resolution', 'Socrata'],
+  },
+  {
+    name: 'NYC property-management directory',
+    kind: 'Data pipeline',
+    summary:
+      'Uses the city’s yearly building registrations to find who manages each building, and counts each firm’s portfolio to show the real market.',
+    stats: [
+      { value: '101,433', label: 'firms' },
+      { value: '1,303', label: 'manage 10+ buildings' },
+    ],
+    stack: ['SQLite', 'HPD open data'],
+  },
+  {
+    name: 'Contact Finder',
+    kind: 'Lead enrichment tool',
+    summary:
+      'Give it a company and a person; it finds their email, company inbox, LinkedIn pages and phone, with a source column beside every value. It never builds an address from a name pattern.',
+    stack: ['Python', 'SQLite (read-only)', 'web search'],
+  },
+  {
+    name: 'Email validation toolkit',
+    kind: 'Data quality',
+    summary:
+      'Checks which addresses on a lead list can receive mail and which reach a person instead of a front desk: DNS and MX checks, role and free-provider flags, typo suggestions. Used on US, UK and construction-platform lists.',
+    stack: ['Python', 'dnspython', 'openpyxl'],
+  },
+  {
+    name: 'Email campaign analytics',
+    kind: 'Reporting',
+    summary:
+      'Read-only client for an email-outreach platform’s API: daily, weekly and six-month reports on campaigns, mailboxes and replies, exported to Excel and PDF.',
+    stats: [{ value: '180k+', label: 'sends analysed (6 mo)' }],
+    stack: ['Python', 'REST API', 'openpyxl'],
+  },
+  {
+    name: 'Email → company name',
+    kind: 'Lead enrichment tool',
+    summary:
+      'Fills a sheet’s company column from each email’s domain, accepting a website’s name only when it matches the domain.',
+    stats: [{ value: '63%', label: 'filled, nothing guessed' }],
+    stack: ['Python', 'concurrency', 'caching'],
+  },
+  {
+    name: 'Small-business trade leads',
+    kind: 'Scraper',
+    summary:
+      'Pulls contractor businesses by trade (NAICS code) and state from the U.S. small-business directory and exports clean per-trade lead sheets.',
+    stack: ['Python', 'requests', 'openpyxl'],
+  },
 ]
 
 export const TIMELINE = [
+  {
+    when: '2026 – now', // FILL IN: the month you started
+    title: 'Python developer, data & automation', // FILL IN: your exact job title
+    place: '', // FILL IN: the company, if you want it shown
+    text: 'Lead pipelines from NYC and NY/NJ open data, email validation, campaign reporting, and an MCP server that runs the team’s mailboxes from Claude.',
+  },
   {
     when: 'Oct 2026 – now',
     title: 'Advanced Python', // FILL IN: the programme's full name
@@ -64,5 +171,4 @@ export const TIMELINE = [
     place: 'FILL IN: university or college',
     text: '',
   },
-  // FILL IN: add work experience or other education, newest first.
 ]
