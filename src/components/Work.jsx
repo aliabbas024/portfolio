@@ -81,6 +81,11 @@ const MiniProject = ({ project }) => (
       ))}
     </ul>
     <div className="mini__links">
+      {project.live && (
+        <a className="code-link" href={project.live} target="_blank" rel="noreferrer">
+          Visit the site <ArrowIcon />
+        </a>
+      )}
       {project.code && (
         <a className="code-link" href={project.code} target="_blank" rel="noreferrer">
           View the code <ArrowIcon />

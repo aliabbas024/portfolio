@@ -94,6 +94,16 @@ export const PROJECTS = [
     live: '',
   },
   {
+    name: 'Construct BPO website',
+    code: 'https://github.com/aliabbas024/construct-bpo-website',
+    private: true, // set to false if you make the repo public
+    live: 'https://construct-bpo-website.vercel.app',
+    kind: 'Company website',
+    summary:
+      'Rebuilt my company’s website: four responsive pages presenting its lead generation, calling, email outreach and web services to construction firms, deployed on Vercel.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+  },
+  {
     name: 'NY/NJ government contractor database',
     code: 'https://github.com/aliabbas024/ny-nj-gc-database',
     private: true, // set to false if you make the repo public
