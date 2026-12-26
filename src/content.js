@@ -104,6 +104,15 @@ export const PROJECTS = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
   },
   {
+    name: 'Team workflow',
+    code: 'https://github.com/aliabbas024/team-workflow',
+    private: true, // set to false if you make the repo public
+    kind: 'Web app',
+    summary:
+      'Task and attendance app for a ten-person team: daily recurring tasks, clock in and out, timed food and smoke breaks, holidays and reports, with separate views for admins, a supervisor and members. Works on desktop and phone.',
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Vercel'],
+  },
+  {
     name: 'NY/NJ government contractor database',
     code: 'https://github.com/aliabbas024/ny-nj-gc-database',
     private: true, // set to false if you make the repo public
