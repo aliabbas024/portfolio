@@ -94,6 +94,27 @@ export const PROJECTS = [
     live: '',
   },
   {
+    featured: true,
+    name: 'Team workflow',
+    code: 'https://github.com/aliabbas024/team-workflow',
+    private: true, // set to false if you make the repo public
+    kind: 'Task and attendance web app',
+    summary:
+      'Runs a ten-person team’s working day: tasks that repeat on their own, clock in and out, timed breaks, holidays and reports, on desktop and phone.',
+    points: [
+      'Admins, a supervisor and members each get their own view, with every permission checked on the server',
+      'Daily tasks are created from saved ones without a cron job, never twice, and history is kept',
+      'Evening shifts that pass midnight stay on the day they started',
+    ],
+    stats: [
+      { value: '10', label: 'people on the team' },
+      { value: '3', label: 'roles' },
+      { value: '28', label: 'tests passing' },
+    ],
+    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Vercel'],
+    live: '',
+  },
+  {
     name: 'Construct BPO website',
     code: 'https://github.com/aliabbas024/construct-bpo-website',
     private: true, // set to false if you make the repo public
@@ -102,15 +123,6 @@ export const PROJECTS = [
     summary:
       'Rebuilt my company’s website: four responsive pages presenting its lead generation, calling, email outreach and web services to construction firms, deployed on Vercel.',
     stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
-  },
-  {
-    name: 'Team workflow',
-    code: 'https://github.com/aliabbas024/team-workflow',
-    private: true, // set to false if you make the repo public
-    kind: 'Web app',
-    summary:
-      'Task and attendance app for a ten-person team: daily recurring tasks, clock in and out, timed food and smoke breaks, holidays and reports, with separate views for admins, a supervisor and members. Works on desktop and phone.',
-    stack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Vercel'],
   },
   {
     name: 'NY/NJ government contractor database',
